@@ -159,6 +159,26 @@ layer = require_type(
 )  # QgsMapLayer | None -> QgsVectorLayer
 ```
 
+## Windows utils
+
+[This module][window-utils] provides functionality to edit QGIS main window
+title with the information of your plugin.
+
+```python
+from qgis_plugin_tools.utils import window_utils
+
+# plugin.py - initGui
+self._window_title_updater = window_utils.create_window_title_updater(
+    version.version()  # Version of your plugin or some other text
+)
+iface.mainWindow().windowTitleChanged.connect(self._window_title_updater)
+...
+
+# plugin.py - unload
+iface.mainWindow().windowTitleChanged.disconnect(self._window_title_updater)
+...
+```
+
 ## Translating
 
 ### Using translations in code
@@ -212,3 +232,4 @@ For doing the translation and compiling translation files, we recommend using
 [test-network]: https://github.com/osgeosuomi/qgis_plugin_tools/blob/main/test/test_network.py
 [test-settings]: https://github.com/osgeosuomi/qgis_plugin_tools/blob/main/test/test_setings.py
 [qpdt-translations]: https://github.com/nlsfi/qgis-plugin-dev-tools?tab=readme-ov-file#updating-translations
+[window-utils]: https://github.com/osgeosuomi/qgis_plugin_tools/blob/main/src/qgis_plugin_tools/utils/window_utils.py
